@@ -1,6 +1,7 @@
-import express ,{ Request, Response, NextFunction } from 'express';
+import express  from 'express';
 import configDotenv from './config/dotenv';
 import cors from 'cors';
+import routes from './Routes';
 import { createServer } from 'http';
 
 configDotenv();
@@ -12,7 +13,7 @@ const port = process.env.PORT;
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cors());
-
+app.use(routes);
 
 app.get('/', (req, res) => {
   res.send('Hello World!')
