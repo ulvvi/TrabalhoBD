@@ -1,0 +1,29 @@
+
+#Para testar as requições. Basta instalar a extensão Rest Client
+
+GET http://localhost:3333/getData/1 HTTP/1.1
+
+###
+GET http://localhost:3333/getData/2  HTTP/1.1
+
+###
+GET http://localhost:3333/getData/3 HTTP/1.1
+
+###
+GET http://localhost:3333/getData/4 HTTP/1.1
+
+###
+GET http://localhost:3333/getData/5 HTTP/1.1
+
+###
+GET http://localhost:3333/getData/6 HTTP/1.1
+
+###
+GET http://localhost:3333/getData/7 HTTP/1.1
+
+###
+GET http://localhost:3333/getData/8 HTTP/1.1
+
+
+
+

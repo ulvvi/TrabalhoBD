@@ -3,5 +3,6 @@ import controller from "./Controller";
 const router: Router = Router();
 
 
-router.get('/gasto-por-partido', controller.gastoPorPartido);
+router.get('/getData/:requestType', controller.getData);
+
 export default router;
