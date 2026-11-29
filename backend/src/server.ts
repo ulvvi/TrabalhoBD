@@ -1,0 +1,27 @@
+import express ,{ Request, Response, NextFunction } from 'express';
+import configDotenv from './config/dotenv';
+import cors from 'cors';
+import { createServer } from 'http';
+
+configDotenv();
+
+const app = express();
+const server = createServer(app);
+const port = process.env.PORT;
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(cors());
+
+
+app.get('/', (req, res) => {
+  res.send('Hello World!')
+});
+
+server.listen(3333, () => {
+  console.log('Servidor rodando na porta 3333');
+});
+app.listen({ host: '0.0.0.0', port: 3333 }, () => {
+console.log(`${process.env.APP_NAME} app listening at http://localhost:${port}`);
+});
+    
