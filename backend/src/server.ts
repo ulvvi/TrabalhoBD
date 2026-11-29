@@ -3,7 +3,6 @@ import configDotenv from './config/dotenv';
 import cors from 'cors';
 import routes from './Routes';
 import { createServer } from 'http';
-
 configDotenv();
 
 const app = express();
@@ -25,4 +24,6 @@ server.listen(3333, () => {
 app.listen({ host: '0.0.0.0', port: 3333 }, () => {
 console.log(`${process.env.APP_NAME} app listening at http://localhost:${port}`);
 });
+
+
     
