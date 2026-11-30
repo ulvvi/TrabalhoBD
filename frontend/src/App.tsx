@@ -37,6 +37,9 @@ function App() {
         const fetchData = async (queryId: number) => {
             const result = await query(queryId);
             setData(result);
+            result.forEach((element:any) => {
+                console.log(element[Object.keys(element)[1]])
+            });
         };
 
         fetchData(selectedQueryId);
@@ -96,14 +99,17 @@ function App() {
           onInvertOrder={() => setIsReversed((prev) => !prev)}
           onClearSearch={() => setSearchTerm('')}
         />
+        {
+          selectedQueryId>=5?(
+            <div className="ContainerChart" >
+              <div className='queryMetadata'>
+                <p>{Queries[selectedQueryId-1].title}</p>
+              </div>
+              <Echart dataName={data.map((entry:any)=>entry[Object.keys(entry)[0]])} dataValue={data.map((entry:any)=>Math.floor(entry[Object.keys(entry)[1]]))} dataType={selectedQueryId!=5?"money":"people"}  />
+            </div>
+        ):(<div></div>)
+        }
 
-        <div className="ContainerChart">
-          <div className='queryMetadata'>
-            <p>Title</p>
-            <p>Tamanho do retorno</p>
-          </div>
-          <Echart dataName={["A","B","C"]} dataValue={[100,200,300]} dataType={"money"}  />
-        </div>
 
         <Table infoHeader={data===undefined?undefined:Object.keys(data[0])}dataValue={data}/>
 

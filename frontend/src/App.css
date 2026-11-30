@@ -1,10 +1,17 @@
 @import "tailwindcss";
 
+main{
+    display: flex;
+    flex-direction: column;
+ 
+}
+
 .ContainerChart{
     border: solid black 1px;
     border-radius: 5px;
     border-color: gray;
-    width: 80%;
+    width: 100%;
+    align-self: center;
 
     p{
         padding: 0px 20px 0 20px;

@@ -1,7 +1,7 @@
 .table {
     width: 100%;
     border-right: solid rgb(122, 122, 122) 2px ;
-    border-left: solid black 2px ;
+    border-left: solid rgb(122, 122, 122) 2px ;
 
 }
 
@@ -22,4 +22,8 @@ td{
 td, th {
     width: clamp(100px, 20vw, 250px);
     padding: 5px;
+}
+
+.Echart{
+    width: 100%;
 }
