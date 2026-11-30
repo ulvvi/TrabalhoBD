@@ -6,7 +6,6 @@ type  echartProps={
     dataType:"money"|"people";
 }
 
-
 const echart = (props: echartProps) =>{
 
     const option= {
@@ -25,7 +24,7 @@ const echart = (props: echartProps) =>{
             {
                 data: props.dataValue,
                 type: 'bar',
-                color: 'rgb(20, 158, 7)',
+                color: 'rgb(0, 106, 99)',
                 showBackground: true,
                 backgroundStyle: {
                     color: 'rgba(19, 129, 9, 0.3)'
@@ -38,7 +37,11 @@ const echart = (props: echartProps) =>{
                     formatter: (params:any)=>{
                         return props.dataType === "money"? `R$: ${params.value}`: `${params.value} senadores`
                     },
-                    fontFamily:'Poppins'
+                    textStyle:{
+                        fontFamily: "Poppins",
+                        color:'rgb(2, 13, 73)',
+                        fontSize: 13
+                    },
                 }
             },
             
@@ -46,9 +49,7 @@ const echart = (props: echartProps) =>{
     };
 
     return(
-        <div className="">
-            <ReactECharts option={option}/>
-        </div>
+        <ReactECharts option={option}/>
     )
 }
 
