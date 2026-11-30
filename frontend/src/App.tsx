@@ -1,122 +1,88 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState } from 'react';
+import Button from './components/Button';
+import QueryButton from './components/QueryButton';
+import { QueryCard } from './components/QueryCard';
 
-function App() {
-  const [count, setCount] = useState(0)
-
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+interface QueryItem {
+  id: number;
+  title: string;
+  subtitle: string;
 }
 
-export default App
+const Queries: QueryItem[] = [
+  { id: 1, title: '1. Sem seguro assinado', subtitle: '2 colunas de retorno' },
+  { id: 2, title: '2. Viagens para a Suíça', subtitle: '1 coluna de retorno' },
+  { id: 3, title: '3. Trajetos e ordem de voos', subtitle: '6 colunas de retorno' },
+  { id: 4, title: '4. Negócios com empresas/CPF', subtitle: '3 colunas de retorno' },
+  { id: 5, title: '5. Senadores por partido', subtitle: '2 colunas de retorno' },
+  { id: 6, title: '6. Gasto total por senador', subtitle: '3 colunas de retorno' },
+  { id: 7, title: '7. Gastos acima da média', subtitle: '3 colunas de retorno' },
+  { id: 8, title: '8. Gasto por partido', subtitle: '2 colunas de retorno' },
+  { id: 9, title: '9. Gasto por UF', subtitle: '2 colunas de retorno' },
+];
+
+function App() {
+  const [selectedQueryId, setSelectedQueryId] = useState<number>(1);
+  const [searchTerm, setSearchTerm] = useState('');
+  const [isReversed, setIsReversed] = useState(false);
+
+  return (
+    <div
+      className={"min-h-screen bg-white"}
+    >
+      <header className="flex flex-wrap items-center justify-between gap-4 px-6 py-3 border-b-2 border-[#0a2540] bg-white">
+        <div>
+          <strong className="text-slate-900 text-base">
+            Observatório do Senado
+          </strong>
+          <p className="text-xs text-slate-600">
+            Consultas SQL • Apresentação dos Dados Coletados
+          </p>
+        </div>
+      </header>
+
+      <main className="max-w-6xl mx-auto p-6">
+        <div className="flex items-end justify-between mb-4">
+          <div>
+            <h1 className="text-2xl font-bold text-[#0a2540]">
+              Consultas sobre os dados do Senado
+            </h1>
+            <p className="text-sm text-slate-600">
+              Clique em uma das 9 consultas abaixo para exibir os resultados exatos na tela.
+            </p>
+          </div>
+
+          <span className="px-3 py-1 rounded-md bg-[#0a2540] text-white text-xs font-semibold">
+            Consulta {selectedQueryId} de {Queries.length}
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          {Queries.map((query) => (
+            <QueryButton
+              key={query.id}
+              title={query.title}
+              subtitle={query.subtitle}
+              isSelected={selectedQueryId === query.id}
+              onClick={() => setSelectedQueryId(query.id)}
+            />
+          ))}
+        </div>
+        <QueryCard
+          badge="2ª CONSULTA"
+          title="Senadores que viajaram para a Suíça"
+          description="Busca os senadores com registro de viagem para a Suíça. Retorno: apenas o nome do senador."
+          totalResults={4}
+          criterionLabel="DESTINO FILTRADO"
+          criterionValue="Suíça (CH)"
+          searchTerm="teste"
+          onSearchChange={setSearchTerm}
+          onInvertOrder={() => setIsReversed((prev) => !prev)}
+          onClearSearch={() => setSearchTerm('')}
+        />
+      </main>
+    </div>
+  );
+}
+
+export default App;
