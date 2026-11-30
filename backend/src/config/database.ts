@@ -3,7 +3,7 @@ import mysql from 'mysql2/promise';
 
 
 const connection = async()=>{
-    return await mysql.createConnection({
+    return await mysql.createPool({
         host: process.env.DATABASE_HOST!,
         user: process.env.DATABASE_USER!,
         password: process.env.DATABASE_PASSWORD!,

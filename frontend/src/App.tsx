@@ -1,8 +1,11 @@
-import { useState } from 'react';
+import { useState, useEffect, use } from 'react';
 import Button from './components/Button';
 import QueryButton from './components/QueryButton';
 import { QueryCard } from './components/QueryCard';
+import Echart from "./echarts/echarts.tsx"
+import {query} from "./api/service.tsx"
 import "./index.css"
+
 interface QueryItem {
   id: number;
   title: string;
@@ -21,10 +24,18 @@ const Queries: QueryItem[] = [
   { id: 9, title: '9. Gasto por UF', subtitle: '2 colunas de retorno' },
 ];
 
+let data:any
+
 function App() {
   const [selectedQueryId, setSelectedQueryId] = useState<number>(1);
   const [searchTerm, setSearchTerm] = useState('');
   const [isReversed, setIsReversed] = useState(false);
+
+  useEffect(()=>{
+    const fetchData = async(queryId:number)=>{data = await query(queryId)}
+    fetchData(selectedQueryId);
+    
+},[selectedQueryId]);
 
   return (
     <div
@@ -64,7 +75,7 @@ function App() {
               title={query.title}
               subtitle={query.subtitle}
               isSelected={selectedQueryId === query.id}
-              onClick={() => setSelectedQueryId(query.id)}
+              onClick={() => {setSelectedQueryId(query.id);}}
             />
           ))}
         </div>
@@ -80,6 +91,16 @@ function App() {
           onInvertOrder={() => setIsReversed((prev) => !prev)}
           onClearSearch={() => setSearchTerm('')}
         />
+
+        <div className="ContainerChart">
+          <div className='queryMetadata'>
+            <p>Title</p>
+            <p>Tamanho do retorno</p>
+          </div>
+          <Echart dataName={["A","B","C"]} dataValue={[100,200,300]} dataType={"money"}  />
+        </div>
+
+        
       </main>
     </div>
   );
