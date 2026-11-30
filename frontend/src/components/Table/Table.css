@@ -1,0 +1,25 @@
+.table {
+    width: 100%;
+    border-right: solid rgb(122, 122, 122) 2px ;
+    border-left: solid black 2px ;
+
+}
+
+.tableHeader {
+    background-color: #0a2540;
+    color: white;
+    background-color: #0a2540;
+    text-align: center;
+}
+
+td{
+    white-space: normal;
+    overflow-wrap: anywhere;
+    border-bottom: solid  rgb(122, 122, 122) 2px;
+    text-align: center;
+}
+
+td, th {
+    width: clamp(100px, 20vw, 250px);
+    padding: 5px;
+}

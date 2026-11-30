@@ -2,9 +2,10 @@ import { useState, useEffect, use } from 'react';
 import Button from './components/Button';
 import QueryButton from './components/QueryButton';
 import { QueryCard } from './components/QueryCard';
-import Echart from "./echarts/echarts.tsx"
+import Echart from "./components/echarts/echarts"
 import {query} from "./api/service.tsx"
-import "./index.css"
+import { Table } from './components/Table/Table';
+import "./App.css"
 
 interface QueryItem {
   id: number;
@@ -24,18 +25,22 @@ const Queries: QueryItem[] = [
   { id: 9, title: '9. Gasto por UF', subtitle: '2 colunas de retorno' },
 ];
 
-let data:any
+
 
 function App() {
   const [selectedQueryId, setSelectedQueryId] = useState<number>(1);
   const [searchTerm, setSearchTerm] = useState('');
   const [isReversed, setIsReversed] = useState(false);
+  const [data, setData] = useState<any>();
 
-  useEffect(()=>{
-    const fetchData = async(queryId:number)=>{data = await query(queryId)}
-    fetchData(selectedQueryId);
-    
-},[selectedQueryId]);
+      useEffect(() => {
+        const fetchData = async (queryId: number) => {
+            const result = await query(queryId);
+            setData(result);
+        };
+
+        fetchData(selectedQueryId);
+    }, [selectedQueryId]);
 
   return (
     <div
@@ -100,7 +105,8 @@ function App() {
           <Echart dataName={["A","B","C"]} dataValue={[100,200,300]} dataType={"money"}  />
         </div>
 
-        
+        <Table infoHeader={data===undefined?undefined:Object.keys(data[0])}dataValue={data}/>
+
       </main>
     </div>
   );
