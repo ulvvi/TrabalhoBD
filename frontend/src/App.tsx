@@ -2,7 +2,7 @@ import { useState } from 'react';
 import Button from './components/Button';
 import QueryButton from './components/QueryButton';
 import { QueryCard } from './components/QueryCard';
-
+import "./index.css"
 interface QueryItem {
   id: number;
   title: string;
