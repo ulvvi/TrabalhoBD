@@ -26,9 +26,9 @@ class Controller{
                             ORDER BY nome, voucher, Ordem;`;
                 break;
                 case RequestType.NEGOCIOS_EMPRESAS_CPF:
-                    input = `select S.nome,B.nome,count(*) as relacao 
+                    input = `select B.nome,count(*) as relacao 
                             from Senador S join Contrata C on codSenador=C.fk_Senador_codSenador join Beneficiario B on fk_Beneficiario_documento=B.documento 
-                            group by S.nome,B.nome 
+                            group by B.nome 
                             order by relacao desc;`;
                 break;
                 case RequestType.SENADORES_PARTIDO:
