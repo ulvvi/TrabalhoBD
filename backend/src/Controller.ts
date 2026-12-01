@@ -37,7 +37,41 @@ class Controller{
                             group by fk_Partido_nome;`;
                 break;
                 case RequestType.GASTO_TOTAL_POR_SENADOR:
-                    input = `CREATE VIEW somatorioGasto AS WITH
+                    input = `select nome,Round(Total,2) as Total
+                            from somatorioGasto join Senador on fk_Senador_codSenador = codSenador
+                            order by Total desc`
+                break;
+                case RequestType.GASTO_ACIMA_MEDIA:
+                    input = `select fk_Senador_codSenador,Total 
+                            from somatorioGasto 
+                            having Total > (select avg(Total) from somatorioGasto);`;
+                break;
+                case RequestType.GASTO_POR_PARTIDO:
+                    input = `SELECT fk_Partido_nome, sum(Total) 
+                            FROM SenadorPartido NATURAL JOIN somatorioGasto WHERE dataSaida IS NULL
+                            GROUP BY fk_Partido_nome
+                            ORDER BY sum(Total);`;
+                break;
+                case RequestType.GASTO_POR_UF:
+                    input = `SELECT uf, sum(Total)
+                            FROM somatorioGasto JOIN Senador ON fk_Senador_codSenador = codSenador
+                            GROUP BY uf
+                            ORDER BY sum(Total) desc;`
+                break;
+            }
+            const bd = await connection();
+            const [results] = await bd.query(input)
+            return res.status(200).json(results);
+
+        }catch(error:any){
+            return res.status(500).json({message: error.message});
+        }
+    }
+
+    static async createView(){
+        try{
+            const bd = await connection();
+            const input = `CREATE OR REPLACE VIEW somatorioGasto AS WITH
                             gastosAuxilio AS (
                                 SELECT fk_Senador_codSenador, count(*) * 5500 as gastoParcial
                                 FROM AuxilioMoradia
@@ -73,31 +107,10 @@ class Controller{
                             GROUP BY fk_Senador_codSenador
                             ORDER BY Total desc;
                             `;
-                break;
-                case RequestType.GASTO_ACIMA_MEDIA:
-                    input = `select fk_Senador_codSenador,Total 
-                            from somatorioGasto 
-                            having Total > (select avg(Total) from somatorioGasto);`;
-                break;
-                case RequestType.GASTO_POR_PARTIDO:
-                    input = `SELECT fk_Partido_nome, sum(Total) 
-                            FROM SenadorPartido NATURAL JOIN somatorioGasto WHERE dataSaida IS NULL
-                            GROUP BY fk_Partido_nome
-                            ORDER BY sum(Total);`;
-                break;
-                case RequestType.GASTO_POR_UF:
-                    input = `SELECT uf, sum(Total)
-                            FROM somatorioGasto JOIN Senador ON fk_Senador_codSenador = codSenador
-                            GROUP BY uf
-                            ORDER BY sum(Total) desc;`
-                break;
-            }
-            const bd = await connection();
-            const [results] = await bd.query(input)
-            return res.status(200).json(results);
-
+            bd.query(input);
+            
         }catch(error:any){
-            return res.status(500).json({message: error.message});
+            console.log(error.message)
         }
     }
 }
