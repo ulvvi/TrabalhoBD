@@ -52,7 +52,7 @@ const Queries: QueryItem[] = [
   {
     id: 3,
     title: '3. Trajetos e ordem de voos',
-    subtitle: '6 colunas de retorno',
+    subtitle: '5 colunas de retorno',
     badge: '3ª CONSULTA',
     detailsTitle: 'Passagens, trajetos e ordem ORIGEM → DESTINO',
     description:

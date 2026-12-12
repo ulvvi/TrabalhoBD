@@ -14,6 +14,7 @@ return (
             <tr className="tableHeader">
                 {
                     props.infoHeader?.map((topic: string) => (
+                        topic === "Ordem"?(<></>):
                         <th className="headerValue" key={topic}>
                             {topic}
                         </th>
@@ -25,6 +26,7 @@ return (
                     <tr>
                         {
                             props.infoHeader?.map((topic: string) => (
+                                (topic === "Ordem")?(<></>):
                                 <td>
                                     {value[topic]}
                                 </td>
