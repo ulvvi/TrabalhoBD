@@ -23,7 +23,7 @@ class Controller{
                     input = `SELECT nome, voucher, ciaAerea, Ordem, codSaida, codChegada FROM Passagem 
                             JOIN Senador ON fk_Senador_codSenador = codSenador
                             JOIN Trechos ON voucher = fk_Passagem_voucher
-                            ORDER BY nome, voucher, Ordem;`;
+                            ORDER BY nome, voucher, Ordem desc;`;
                 break;
                 case RequestType.NEGOCIOS_EMPRESAS_CPF:
                     input = `select B.nome,count(*) as relacao 
@@ -42,9 +42,11 @@ class Controller{
                             order by Total desc`
                 break;
                 case RequestType.GASTO_ACIMA_MEDIA:
-                    input = `select fk_Senador_codSenador,Total 
-                            from somatorioGasto 
-                            having Total > (select avg(Total) from somatorioGasto);`;
+                    input = `select nome,Total 
+                            from somatorioGasto join Senador on fk_Senador_codSenador = codSenador
+                            having Total > (select avg(Total) from somatorioGasto)
+                            order by Total desc
+                            ;`;
                 break;
                 case RequestType.GASTO_POR_PARTIDO:
                     input = `SELECT fk_Partido_nome, sum(Total) 
